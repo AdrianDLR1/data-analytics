@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Adrian De La Rosa — Financial Insight, Backed by Data</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:#F9F9F7;color:#1A1A1A}
+nav{position:sticky;top:0;z-index:100;background:rgba(249,249,247,0.96);backdrop-filter:blur(12px);border-bottom:1px solid #EAEAE5}
+.nav-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:62px;padding:0 2rem}
+.nav-logo{font-weight:800;font-size:17px;color:#1B3154}
+.nav-links{display:flex;gap:4px}
+.nav-btn{background:none;border:none;cursor:pointer;font-size:14px;color:#666;padding:6px 14px;border-radius:8px;font-family:inherit}
+.nav-btn.active,.nav-btn:hover{background:rgba(27,49,84,0.08);color:#1B3154;font-weight:700}
+section{scroll-margin-top:62px}
+.hero{min-height:92vh;display:flex;align-items:center;padding:4rem 2rem}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;width:100%}
+.badge{display:inline-block;background:rgba(27,49,84,0.1);color:#1B3154;padding:5px 14px;border-radius:100px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.08;margin:0 0 1rem;letter-spacing:-1.5px;color:#111}
+h1 span{color:#1B3154}
+.hero-p{font-size:16px;line-height:1.85;color:#666;max-width:480px;margin-bottom:2.5rem}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:#1B3154;color:#fff;border:none;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.btn-outline{background:transparent;color:#1B3154;border:2px solid #1B3154;border-radius:10px;padding:13px 28px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.photo-col{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.photo-circle{width:290px;height:290px;border-radius:50%;overflow:hidden;box-shadow:0 24px 64px rgba(27,49,84,0.18);border:4px solid #fff;background:linear-gradient(135deg,#E8ECF4,#D0D8EA);display:flex;align-items:center;justify-content:center}
+.social-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:230px}
+.li-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#0A66C2;color:#fff;padding:10px 22px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700}
+.gh-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:#1A1A1A;color:#fff;padding:10px 22px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:700}
+.about{background:#EEEEE8;padding:5rem 2rem}
+.about-inner,.resume-inner{max-width:880px;margin:0 auto}
+.projects-inner{max-width:980px;margin:0 auto}
+.contact-inner{max-width:580px;margin:0 auto;text-align:center}
+.sec-badge{display:inline-block;background:rgba(27,49,84,0.1);color:#1B3154;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+h2{font-size:2rem;font-weight:800;margin-bottom:1.5rem;letter-spacing:-0.5px}
+.about p{font-size:16px;line-height:1.9;color:#555;margin-bottom:1rem}
+.resume-sec{padding:5rem 2rem;background:#F9F9F7}
+.skill-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:1rem}
+.skills-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.5rem}
+.tag{background:#1B3154;color:#fff;padding:8px 18px;border-radius:100px;font-size:13px;font-weight:600}
+.tag.fin{background:#3D5A80}
+.job{margin-bottom:2rem;padding-left:1.5rem;border-left:3px solid #1B3154}
+.job-hdr{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.job ul{margin:0;padding-left:1.25rem}
+.job li{color:#555;font-size:14px;line-height:1.8;margin-bottom:2px}
+.edu{padding-left:1.5rem;border-left:3px solid #1B3154;margin-bottom:1.25rem}
+.projects-sec{background:#EEEEE8;padding:5rem 2rem}
+.coming{border:2px dashed #C8C8C0;border-radius:16px;padding:2.5rem;text-align:center;margin-bottom:1.25rem;background:rgba(255,255,255,0.4)}
+.card{background:#fff;border-radius:16px;padding:1.5rem 2rem;margin-bottom:1.25rem;box-shadow:0 2px 16px rgba(0,0,0,0.05);border:1px solid #EAEAE5}
+.card-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;cursor:pointer}
+.card-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.tech-tag{background:#F0F0EB;color:#666;padding:3px 12px;border-radius:100px;font-size:11px;font-weight:700}
+.card-desc{color:#777;font-size:14px;line-height:1.7;margin:0;max-width:640px}
+.exp-btn{background:transparent;color:#1B3154;border:2px solid #1B3154;border-radius:9px;padding:8px 18px;cursor:pointer;font-weight:700;font-size:13px;white-space:nowrap;flex-shrink:0;font-family:inherit}
+.exp-btn.open{background:#1B3154;color:#fff}
+.card-body{display:none;margin-top:1rem}
+.card-body.open{display:block}
+.contact-sec{padding:5rem 2rem;background:#F9F9F7}
+.contact-inner p{color:#888;font-size:15px;line-height:1.8;margin-bottom:2.5rem}
+.email-btn{display:inline-block;background:#1B3154;color:#fff;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;margin-bottom:1.5rem;box-shadow:0 8px 24px rgba(27,49,84,0.25)}
+.clinks{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.clinks a{color:#fff;padding:10px 22px;border-radius:9px;text-decoration:none;font-weight:700;font-size:14px}
+footer{text-align:center;padding:1.75rem;color:#bbb;font-size:12px;border-top:1px solid #E5E5E0}
+.sql-wrap{border-radius:12px;overflow:hidden;border:1px solid #2A2A3A;margin-top:1rem}
+.sql-hdr{background:#1E1E2E;padding:.85rem 1.25rem;display:flex;align-items:center;gap:6px;border-bottom:1px solid #2A2A3A}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sql-badge{margin-left:auto;background:rgba(27,49,84,0.6);color:#8AAAC8;padding:2px 10px;border-radius:100px;font-size:10px;font-weight:700}
+.ins-sec{background:#F9F9F7;padding:1.5rem 1.75rem;border-bottom:1px solid #EAEAE5}
+.ins-list{display:flex;flex-direction:column;gap:8px;margin-top:.75rem}
+.ins-item{display:flex;gap:10px;align-items:flex-start}
+.ins-num{width:20px;height:20px;border-radius:50%;background:#1B3154;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.ins-txt{font-size:13px;color:#555;line-height:1.7}
+.concl{margin-top:1.25rem;padding:.85rem 1rem;background:rgba(27,49,84,0.06);border-radius:8px;border-left:3px solid #1B3154;font-size:13px;color:#444;line-height:1.7;font-style:italic}
+.sql-div{background:#1E1E2E;padding:.65rem 1.25rem;border-bottom:1px solid #2A2A3A;color:#6272A4;font-size:11px;font-family:monospace;font-weight:700}
+.sql-body{background:#161625;max-height:480px;overflow-y:auto;padding:1.25rem;display:flex;flex-direction:column;gap:1.5rem}
+.q-label{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.q-badge{background:#1B3154;color:#8AAAC8;padding:2px 10px;border-radius:100px;font-size:10px;font-weight:700;font-family:monospace}
+.q-ins{background:rgba(27,49,84,0.2);border-left:3px solid #1B3154;padding:6px 12px;margin-bottom:8px;border-radius:0 6px 6px 0;font-size:12px;color:#8AAAC8;font-style:italic}
+.q-code{color:#E2E8F0;font-size:12px;line-height:1.85;margin:0;font-family:'Courier New',monospace;white-space:pre-wrap;background:#13131F;padding:.85rem;border-radius:8px}
+.kw{color:#FF79C6;font-weight:700}
+.tab-wrap{border-radius:12px;overflow:hidden;border:1px solid #ddd;background:#fff;margin-top:1rem}
+.tab-top{background:#fff;padding:1rem 1.5rem .5rem;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.tab-kpis{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid #eee}
+.tab-kpi{padding:1rem;text-align:center;border-right:1px solid #eee}
+.tab-kpi:last-child{border-right:none}
+.tab-kpi-lbl{font-size:11px;color:#666;margin-bottom:6px}
+.tab-kpi-val{font-size:26px;font-weight:900;color:#111}
+.tab-trend{padding:1rem 1.5rem;border-bottom:1px solid #eee}
+.tab-charts{display:grid;grid-template-columns:1fr 1fr 1fr}
+.tab-chart{padding:1rem;border-right:1px solid #eee}
+.tab-chart:last-child{border-right:none}
+.tab-chart-ttl{font-size:11px;font-weight:700;color:#333;margin-bottom:.75rem}
+.tab-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.tab-bar-lbl{font-size:9px;color:#333;width:90px;flex-shrink:0;line-height:1.3}
+.tab-bar-track{flex:1;height:16px;background:#E8EDF2;border-radius:2px;overflow:hidden}
+.tab-bar-fill{height:100%;background:#2951A3;border-radius:2px;display:flex;align-items:center;padding-left:4px}
+.tab-bar-val{font-size:8px;color:#fff;font-weight:700;white-space:nowrap}
+.tab-foot{padding:.75rem 1.5rem;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;background:#fafafa;flex-wrap:wrap;gap:8px}
+.tab-link{display:flex;align-items:center;gap:6px;color:#2951A3;font-size:12px;font-weight:600;text-decoration:none}
+.tab-note{font-size:10px;color:#bbb}
+.ex-wrap{margin-top:1rem;background:#F0F2F5;border-radius:12px;overflow:hidden;border:1px solid #EAEAE5}
+.ex-hdr{background:#1B3154;padding:.85rem 1.5rem;text-align:center;color:#fff;font-weight:800;font-size:16px}
+.ex-body{padding:1rem 1.25rem}
+.slicers{display:flex;gap:12px;margin-bottom:1rem;flex-wrap:wrap}
+.slicer{background:#fff;border:1px solid #ddd;border-radius:8px;padding:.6rem;min-width:130px}
+.slicer-lbl{font-size:10px;font-weight:700;color:#1B3154;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.sopt{padding:3px 8px;border-radius:4px;margin-bottom:2px;font-size:12px;cursor:pointer;user-select:none}
+.sopt:hover{background:rgba(27,49,84,0.08)}
+.sopt.active{background:#1B3154;color:#fff;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.kpi-card{background:#fff;border:1px solid #E0E0E0;border-radius:8px;overflow:hidden}
+.kpi-lbl{background:#1B3154;padding:4px 8px;font-size:9px;color:#fff;font-weight:700;text-align:center;text-transform:uppercase}
+.kpi-val{padding:.6rem;text-align:center;font-size:18px;font-weight:800;color:#1B3154}
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.chart-row2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.cbox{background:#fff;border-radius:8px;padding:.85rem;border:1px solid #E0E0E0}
+.cbox-ttl{font-size:11px;font-weight:700;color:#333;margin-bottom:.65rem;text-align:center}
+.brow{margin-bottom:5px}
+.blbls{display:flex;justify-content:space-between;font-size:10px;color:#666;margin-bottom:2px}
+.btrack{height:14px;background:#E8EDF2;border-radius:3px;overflow:hidden}
+.bfill{height:100%;background:#1B3154;border-radius:3px;transition:width .3s}
+.btrack.sm{height:10px}
+.mo-bars{height:80px;display:flex;align-items:flex-end;gap:3px}
+.mo-bar-w{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.mo-bar{width:100%;background:#1B3154;border-radius:2px 2px 0 0}
+.mo-lbl{font-size:7px;color:#999}
+.loc-row{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.loc-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">Adrian De La Rosa</span>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="goTo('home',this)">Home</button>
+      <button class="nav-btn" onclick="goTo('resume',this)">Resume</button>
+      <button class="nav-btn" onclick="goTo('projects',this)">Projects</button>
+      <button class="nav-btn" onclick="goTo('contact',this)">Contact</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="badge">Data Analyst · Financial Operations</div>
+      <h1>Financial Insight,<br><span>Backed by Data.</span></h1>
+      <p class="hero-p">I turn financial complexity into clear, data-driven decisions — combining accounting precision with the analytical tools to back it up. Based in Miami and actively seeking my next opportunity.</p>
+      <div class="btn-row">
+        <a class="btn-primary" style="cursor:pointer" onclick="goTo('projects',null)">View Projects</a>
+        <a class="btn-outline" style="cursor:pointer" onclick="goTo('resume',null)">Resume</a>
+      </div>
+    </div>
+    <div class="photo-col">
+      <div class="photo-circle"><span style="font-size:90px;opacity:0.4">👤</span></div>
+      <div class="social-btns">
+        <a href="https://www.linkedin.com/in/dlr-adrian/" target="_blank" class="li-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Connect on LinkedIn
+        </a>
+        <a href="https://github.com/AdrianDLR1" target="_blank" class="gh-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="sec-badge">About Me</div>
+    <h2>The story behind the data.</h2>
+    <p>My path into data analytics didn't start with a keyboard — it started with bank statements. Years of reviewing thousands of financial records, reconciling discrepancies, and spotting patterns that others missed taught me something important: the numbers always tell a story. I just had to learn the right tools to tell it better.</p>
+    <p>With a Bachelor's in Economics from Florida International University and hands-on experience across financial services, healthcare, and operations, I've built a foundation that's equal parts business sense and technical skill. Today I channel that into data analytics — building projects in SQL, Excel, and Tableau that reflect how I think: methodically, curiously, and always with the bigger picture in mind.</p>
+  </div>
+</section>
+
+<section class="resume-sec" id="resume">
+  <div class="resume-inner">
+    <div class="sec-badge">Resume</div>
+    <h2>Skills, Experience &amp; Education</h2>
+    <div class="skill-label">Data &amp; Analytics</div>
+    <div class="skills-row">
+      <span class="tag">SQL / MySQL</span><span class="tag">Microsoft Excel</span><span class="tag">Tableau</span>
+      <span class="tag">Data Cleaning &amp; Validation</span><span class="tag">Data Visualization</span>
+      <span class="tag">PivotTables &amp; VLOOKUP</span><span class="tag">Database Management</span><span class="tag">Trend Analysis</span>
+    </div>
+    <div class="skill-label">Accounting &amp; Financial Operations</div>
+    <div class="skills-row">
+      <span class="tag fin">Financial Record Management</span><span class="tag fin">Invoice Processing &amp; Payment Tracking</span>
+      <span class="tag fin">Bank Statement Analysis</span><span class="tag fin">Accounts Payable / Receivable</span>
+      <span class="tag fin">Document Review &amp; Compliance</span><span class="tag fin">Financial Reporting Support</span>
+      <span class="tag fin">Reconciliation</span><span class="tag fin">Data Accuracy &amp; QC</span>
+    </div>
+    <div class="skill-label" style="margin-top:2rem">Experience</div>
+    <div class="job">
+      <div class="job-hdr">
+        <div><span style="font-weight:800;font-size:16px">Funding Specialist</span><span style="color:#888;margin-left:8px">· Whetstone Holdings</span></div>
+        <span style="color:#aaa;font-size:13px">2022 – Present</span>
+      </div>
+      <ul>
+        <li>Analyzed 1,000+ bank statements monthly to assess financial health using metrics like daily balances, NSF frequency, and deposit patterns.</li>
+        <li>Improved credit assessment accuracy by 20% through detailed due diligence and data verification.</li>
+        <li>Reduced approval times by streamlining application audits with a 98% accuracy rate.</li>
+        <li>Trained junior team members, increasing team efficiency and accuracy by 10%.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-hdr">
+        <div><span style="font-weight:800;font-size:16px">Data Entry Specialist</span><span style="color:#888;margin-left:8px">· Grove Cleaners</span></div>
+        <span style="color:#aaa;font-size:13px">2019 – 2022</span>
+      </div>
+      <ul>
+        <li>Processed 150+ daily transactions with 95% accuracy, reducing delivery delays and data errors.</li>
+        <li>Maintained and updated customer database systems to improve logistics and scheduling.</li>
+        <li>Reconciled invoices to streamline cash flow and minimize billing discrepancies.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-hdr">
+        <div><span style="font-weight:800;font-size:16px">Unit Clerk</span><span style="color:#888;margin-left:8px">· Larkin Community Hospital</span></div>
+        <span style="color:#aaa;font-size:13px">2015 – 2017</span>
+      </div>
+      <ul>
+        <li>Managed electronic health records (EHR), ensuring 100% compliance and data accuracy.</li>
+        <li>Entered patient admissions, discharges, and transfers in real-time.</li>
+        <li>Coordinated medical orders and patient procedures for efficient care delivery.</li>
+      </ul>
+    </div>
+    <div class="skill-label" style="margin-top:2rem">Education</div>
+    <div class="edu"><span style="font-weight:800;font-size:16px">Bachelor of Arts in Economics</span><span style="color:#888;margin-left:8px">· Florida International University</span></div>
+    <div class="edu"><span style="font-weight:800;font-size:16px">Associate in Arts</span><span style="color:#888;margin-left:8px">· Miami Dade College</span></div>
+  </div>
+</section>
+
+<section class="projects-sec" id="projects">
+  <div class="projects-inner">
+    <div class="sec-badge">Projects</div>
+    <h2>My Work</h2>
+    <p style="color:#aaa;font-size:14px;margin-bottom:2.5rem">Newest projects always on top · Click any card to explore</p>
+    <div class="coming">
+      <div style="font-size:28px;margin-bottom:6px">🚀</div>
+      <p style="color:#bbb;font-size:14px;font-weight:600;margin:0">Next Project — Coming Soon</p>
+      <p style="color:#ccc;font-size:12px;margin:4px 0 0">This space is reserved for your next achievement</p>
+    </div>
+
+    <!-- SQL -->
+    <div class="card">
+      <div class="card-hdr" onclick="toggle('sql')">
+        <div style="flex:1">
+          <div class="card-meta"><span style="font-size:20px">🗄️</span><span style="font-weight:800;font-size:17px">Chocolate Sales — SQL Analysis</span><span class="tech-tag">MySQL Workbench</span></div>
+          <p class="card-desc">Multi-table relational analysis of 2023–2024 chocolate sales data across 4 joined tables. 12 structured queries uncovering revenue drivers, store performance, loyalty behavior, discount impact, and seasonal trends.</p>
+        </div>
+        <button class="exp-btn" id="btn-sql">Explore ▼</button>
+      </div>
+      <div class="card-body" id="body-sql">
+        <div class="sql-wrap">
+          <div class="sql-hdr">
+            <span class="dot" style="background:#FF5F57"></span><span class="dot" style="background:#FEBC2E"></span><span class="dot" style="background:#28C840"></span>
+            <span style="color:#555;font-size:11px;margin-left:8px;font-family:monospace">chocolate_sales_analysis.sql — MySQL Workbench</span>
+            <span class="sql-badge">4 TABLES · 12 QUERIES · 2023–2024</span>
+          </div>
+          <div class="ins-sec">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem">
+              <span style="font-size:16px">📋</span>
+              <span style="font-weight:800;font-size:15px;color:#1B3154">Analysis Overview</span>
+              <span style="background:rgba(27,49,84,0.1);color:#1B3154;padding:2px 10px;border-radius:100px;font-size:10px;font-weight:700">2023–2024</span>
+            </div>
+            <p style="font-size:13px;line-height:1.8;color:#555;margin-bottom:1.25rem">Analyzed transaction-level chocolate sales data using a multi-table relational structure to identify key drivers of revenue, evaluate product and store performance, and assess customer purchasing behavior.</p>
+            <div style="font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin-bottom:.75rem">Key Insights</div>
+            <div class="ins-list">
+              <div class="ins-item"><span class="ins-num">1</span><span class="ins-txt">Revenue is highly concentrated among a small group of top-performing products, indicating a strong dependency on key items.</span></div>
+              <div class="ins-item"><span class="ins-num">2</span><span class="ins-txt">Significant variation in store performance suggests that location and store-level factors play a critical role in overall sales outcomes.</span></div>
+              <div class="ins-item"><span class="ins-num">3</span><span class="ins-txt">Profitability analysis reveals that top-selling products are not always the most profitable, emphasizing the importance of margin optimization.</span></div>
+              <div class="ins-item"><span class="ins-num">4</span><span class="ins-txt">Certain product categories consistently outperform others, highlighting opportunities for targeted product and inventory strategy.</span></div>
+              <div class="ins-item"><span class="ins-num">5</span><span class="ins-txt">Sales trends fluctuate over time, suggesting the presence of seasonality and the need for time-based planning.</span></div>
+              <div class="ins-item"><span class="ins-num">6</span><span class="ins-txt">Loyalty program members demonstrate higher average spending, indicating that customer retention initiatives can drive increased revenue.</span></div>
+              <div class="ins-item"><span class="ins-num">7</span><span class="ins-txt">Sales performance varies across cities and store types, underscoring the impact of geographic and operational differences.</span></div>
+              <div class="ins-item"><span class="ins-num">8</span><span class="ins-txt">Discounting increases sales volume but does not consistently improve total revenue, suggesting the need for more strategic pricing decisions.</span></div>
+              <div class="ins-item"><span class="ins-num">9</span><span class="ins-txt">Variability across customer segments highlights opportunities for more targeted marketing and segmentation strategies.</span></div>
+            </div>
+            <div class="concl"><strong>Conclusion:</strong> This analysis identifies key revenue drivers across products, locations, and customer segments, supporting data-driven decision-making in product strategy, customer retention, and pricing optimization.</div>
+          </div>
+          <div class="sql-div">-- SQL Queries Used in This Analysis</div>
+          <div class="sql-body" id="sql-queries"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLEAU -->
+    <div class="card">
+      <div class="card-hdr" onclick="toggle('tableau')">
+        <div style="flex:1">
+          <div class="card-meta"><span style="font-size:20px">📈</span><span style="font-weight:800;font-size:17px">Chocolate Sales Analysis</span><span class="tech-tag">Tableau</span></div>
+          <p class="card-desc">Interactive Sales Performance Dashboard analyzing 2023–2024 chocolate sales across $25M revenue, 1M orders, and 3M units sold. Includes monthly trends, category breakdowns, top products by revenue, and profitability analysis.</p>
+        </div>
+        <button class="exp-btn" id="btn-tableau">Explore ▼</button>
+      </div>
+      <div class="card-body" id="body-tableau">
+        <div class="tab-wrap">
+          <div class="tab-top">
+            <div>
+              <div style="font-size:11px;color:#666;margin-bottom:2px">
+                <span style="font-weight:600;color:#2951A3">Chocolate_Dashboard</span>
+                <span style="color:#999"> by </span>
+                <span style="font-weight:600;color:#2951A3">Adrian De La Rosa</span>
+              </div>
+              <h3 style="font-size:20px;font-weight:900;color:#111;margin:0">Sales Performance Dashboard</h3>
+            </div>
+            <div style="font-size:10px;color:#666">Month, Year&nbsp;<select style="font-size:11px;border:1px solid #ccc;border-radius:4px;padding:2px 6px"><option>(All)</option></select></div>
+          </div>
+          <div class="tab-kpis">
+            <div class="tab-kpi"><div class="tab-kpi-lbl">Total Revenue</div><div class="tab-kpi-val">$25M</div></div>
+            <div class="tab-kpi"><div class="tab-kpi-lbl">Total Orders</div><div class="tab-kpi-val">1M</div></div>
+            <div class="tab-kpi"><div class="tab-kpi-lbl">Total Units Sold</div><div class="tab-kpi-val">3M</div></div>
+            <div class="tab-kpi"><div class="tab-kpi-lbl">Total Profit</div><div class="tab-kpi-val">$10M</div></div>
+            <div class="tab-kpi"><div class="tab-kpi-lbl">Profit Margin</div><div class="tab-kpi-val">40%</div></div>
+          </div>
+          <div class="tab-trend">
+            <div style="font-size:12px;font-weight:700;color:#333;margin-bottom:8px">Monthly Revenue Trend</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <div style="font-size:8px;color:#999;display:flex;flex-direction:column;gap:8px;flex-shrink:0">
+                <span>$1,200,000</span><span>$1,050,000</span><span>$900,000</span>
+              </div>
+              <div style="flex:1;background:#fafafa;border:1px solid #eee;border-radius:4px;overflow:hidden">
+                <div style="display:flex;justify-content:space-around;font-size:8px;color:#555;padding:3px;border-bottom:1px solid #eee">
+                  <span>2023</span><span>2024</span>
+                </div>
+                <svg viewBox="0 0 480 50" width="100%" height="50" preserveAspectRatio="none">
+                  <polyline points="0,25 20,22 40,28 60,20 80,24 100,26 120,22 140,25 160,21 180,24 200,23 220,26 240,20 260,23 280,28 300,22 320,25 340,21 360,24 380,22 400,20 420,23 440,21 460,24 480,22" fill="none" stroke="#2951A3" stroke-width="2"/>
+                  <line x1="240" y1="0" x2="240" y2="50" stroke="#ccc" stroke-width="0.5" stroke-dasharray="3"/>
+                </svg>
+                <div style="display:flex;justify-content:space-around;font-size:7px;color:#999;padding:2px">
+                  <span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-charts" id="tab-charts-area"></div>
+          <div class="tab-foot">
+            <a href="https://public.tableau.com/app/profile/adrian.de.la.rosa/viz/Chocolate_Dashboard_17774034562730/SalesPerformanceDashboard?publish=yes" target="_blank" class="tab-link">⬛ View on Tableau Public</a>
+            <span class="tab-note">Due to Tableau &amp; browser restrictions, interactive embedding is unavailable — click to explore the full dashboard</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXCEL -->
+    <div class="card">
+      <div class="card-hdr" onclick="toggle('excel')">
+        <div style="flex:1">
+          <div class="card-meta"><span style="font-size:20px">📊</span><span style="font-weight:800;font-size:17px">Cafe Sales Dashboard</span><span class="tech-tag">Microsoft Excel</span></div>
+          <p class="card-desc">Cleaned raw transactional cafe sales data and built a fully interactive dashboard with dynamic slicers for payment method, location, and item. Visualizes KPIs, revenue trends, product performance, and customer behavior across 3,265 transactions.</p>
+        </div>
+        <button class="exp-btn" id="btn-excel">Explore ▼</button>
+      </div>
+      <div class="card-body" id="body-excel">
+        <div class="ex-wrap">
+          <div class="ex-hdr">Cafe Sales Dashboard</div>
+          <div class="ex-body">
+            <div class="slicers">
+              <div class="slicer">
+                <div class="slicer-lbl">Payment Method</div>
+                <div class="sopt active" data-group="pay" data-val="All" onclick="exFilter(this)">All</div>
+                <div class="sopt" data-group="pay" data-val="Cash" onclick="exFilter(this)">Cash</div>
+                <div class="sopt" data-group="pay" data-val="Credit Card" onclick="exFilter(this)">Credit Card</div>
+                <div class="sopt" data-group="pay" data-val="Digital Wallet" onclick="exFilter(this)">Digital Wallet</div>
+              </div>
+              <div class="slicer">
+                <div class="slicer-lbl">Location</div>
+                <div class="sopt active" data-group="loc" data-val="All" onclick="exFilter(this)">All</div>
+                <div class="sopt" data-group="loc" data-val="In-store" onclick="exFilter(this)">In-store</div>
+                <div class="sopt" data-group="loc" data-val="Takeaway" onclick="exFilter(this)">Takeaway</div>
+              </div>
+              <div class="slicer">
+                <div class="slicer-lbl">Item (multi-select)</div>
+                <div class="sopt active" data-group="item" data-val="All" onclick="exFilter(this)">All</div>
+                <div class="sopt" data-group="item" data-val="Salad" onclick="exFilter(this)">Salad</div>
+                <div class="sopt" data-group="item" data-val="Sandwich" onclick="exFilter(this)">Sandwich</div>
+                <div class="sopt" data-group="item" data-val="Smoothie" onclick="exFilter(this)">Smoothie</div>
+                <div class="sopt" data-group="item" data-val="Coffee" onclick="exFilter(this)">Coffee</div>
+                <div class="sopt" data-group="item" data-val="Cake" onclick="exFilter(this)">Cake</div>
+                <div class="sopt" data-group="item" data-val="Juice" onclick="exFilter(this)">Juice</div>
+                <div class="sopt" data-group="item" data-val="Cookie" onclick="exFilter(this)">Cookie</div>
+                <div class="sopt" data-group="item" data-val="Tea" onclick="exFilter(this)">Tea</div>
+              </div>
+            </div>
+            <div class="kpis">
+              <div class="kpi-card"><div class="kpi-lbl">Total Revenue</div><div class="kpi-val" id="ex-rev">$29,246</div></div>
+              <div class="kpi-card"><div class="kpi-lbl">Transactions</div><div class="kpi-val" id="ex-txn">3,265</div></div>
+              <div class="kpi-card"><div class="kpi-lbl">Avg Ticket</div><div class="kpi-val" id="ex-ticket">$8.96</div></div>
+              <div class="kpi-card"><div class="kpi-lbl">Avg Items / Txn</div><div class="kpi-val" id="ex-items">3.03</div></div>
+            </div>
+            <div class="chart-row">
+              <div class="cbox"><div class="cbox-ttl">Top Revenue by Product</div><div id="ex-rev-bars"></div></div>
+              <div class="cbox"><div class="cbox-ttl">Top Quantity by Product</div><div id="ex-qty-bars"></div></div>
+            </div>
+            <div class="chart-row2">
+              <div class="cbox"><div class="cbox-ttl">Monthly Revenue Trend</div><div class="mo-bars" id="ex-monthly"></div></div>
+              <div class="cbox"><div class="cbox-ttl">Location</div><div id="ex-loc"></div></div>
+              <div class="cbox"><div class="cbox-ttl">Payment Method</div><div id="ex-pay"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="contact">
+  <div class="contact-inner">
+    <div class="sec-badge">Contact</div>
+    <h2>Let's Connect</h2>
+    <p>I'm actively seeking data analyst and financial operations opportunities. Whether you have a role, a question, or just want to connect — I'd love to hear from you.</p>
+    <a href="mailto:Adrian360360@gmail.com" class="email-btn">Adrian360360@gmail.com</a>
+    <div class="clinks">
+      <a href="https://www.linkedin.com/in/dlr-adrian/" target="_blank" style="background:#0A66C2">LinkedIn</a>
+      <a href="https://github.com/AdrianDLR1" target="_blank" style="background:#1A1A1A">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Adrian De La Rosa · Financial Insight, Backed by Data.</footer>
+
+<script>
+// ── NAV ──
+function goTo(id,btn){
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('.nav-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn){btn.classList.add('active');}
+}
+
+// ── PROJECT TOGGLE ──
+function toggle(id){
+  var body=document.getElementById('body-'+id);
+  var btn=document.getElementById('btn-'+id);
+  var isOpen=body.classList.contains('open');
+  document.querySelectorAll('.card-body').forEach(function(b){b.classList.remove('open');});
+  document.querySelectorAll('.exp-btn').forEach(function(b){b.classList.remove('open');b.textContent='Explore \u25BC';});
+  if(!isOpen){body.classList.add('open');btn.classList.add('open');btn.textContent='Close \u25B2';}
+}
+
+// ── SQL QUERIES ──
+var queries=[
+  {t:"1. Full Sales View (Joined Tables)",i:"Combines 4 tables to create a complete view of every sales transaction.",c:"SELECT \n    s.order_id, p.product_name,\n    c.gender, st.store_name, s.revenue\nFROM sales s\nJOIN products p  ON s.product_id  = p.product_id\nJOIN customers c ON s.customer_id = c.customer_id\nJOIN stores st   ON s.store_id    = st.store_id\nLIMIT 10;"},
+  {t:"2. Top 5 Products by Revenue",i:"A small number of products generate a large share of total revenue.",c:"SELECT \n    p.product_name,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN products p ON s.product_id = p.product_id\nGROUP BY p.product_name\nORDER BY total_revenue DESC\nLIMIT 5;"},
+  {t:"3. Store Revenue Rankings",i:"Certain stores significantly outperform others, indicating location-based differences.",c:"SELECT \n    st.store_name,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN stores st ON s.store_id = st.store_id\nGROUP BY st.store_name\nORDER BY total_revenue DESC;"},
+  {t:"4. Most Profitable Products",i:"High-revenue products are not always the most profitable — margin matters.",c:"SELECT \n    p.product_name,\n    SUM(s.profit) AS total_profit\nFROM sales s\nJOIN products p ON s.product_id = p.product_id\nGROUP BY p.product_name\nORDER BY total_profit DESC;"},
+  {t:"5. Monthly Sales Trend",i:"Sales fluctuate over time, indicating seasonality and the need for time-based planning.",c:"SELECT \n    YEAR(s.order_date)  AS year,\n    MONTH(s.order_date) AS month,\n    SUM(s.revenue)      AS monthly_revenue\nFROM sales s\nGROUP BY YEAR(s.order_date), MONTH(s.order_date)\nORDER BY year, month;"},
+  {t:"6. Loyalty vs Non-Loyalty Spend",i:"Loyalty members demonstrate higher average spending — retention drives revenue.",c:"SELECT \n    c.loyalty_member,\n    AVG(s.revenue) AS avg_spend\nFROM sales s\nJOIN customers c ON s.customer_id = c.customer_id\nGROUP BY c.loyalty_member;"},
+  {t:"7. Category Performance",i:"Certain product categories consistently outperform others in total revenue.",c:"SELECT \n    p.category,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN products p ON s.product_id = p.product_id\nGROUP BY p.category\nORDER BY total_revenue DESC;"},
+  {t:"8. Revenue by Brand",i:"Revenue is concentrated among a few key brands.",c:"SELECT \n    p.brand,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN products p ON s.product_id = p.product_id\nGROUP BY p.brand\nORDER BY total_revenue DESC;"},
+  {t:"9. Revenue by City",i:"Sales performance varies by city, suggesting geographic demand differences.",c:"SELECT \n    st.city,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN stores st ON s.store_id = st.store_id\nGROUP BY st.city\nORDER BY total_revenue DESC;"},
+  {t:"10. Store Type Performance",i:"Store type plays a measurable role in both revenue and profitability.",c:"SELECT \n    st.store_type,\n    SUM(s.revenue) AS total_revenue,\n    SUM(s.profit)  AS total_profit\nFROM sales s\nJOIN stores st ON s.store_id = st.store_id\nGROUP BY st.store_type\nORDER BY total_revenue DESC;"},
+  {t:"11. Sales by Day of Week",i:"Sales vary by day, indicating clear customer purchasing patterns.",c:"SELECT \n    cal.day_of_week,\n    SUM(s.revenue) AS total_revenue\nFROM sales s\nJOIN calendar cal ON s.order_date = cal.date\nGROUP BY cal.day_of_week\nORDER BY total_revenue DESC;"},
+  {t:"12. Discount Impact Analysis",i:"Discounts increase sales volume but don't consistently improve total revenue.",c:"SELECT \n    CASE WHEN s.discount = 0\n         THEN 'No Discount'\n         ELSE 'Discount Applied' END AS discount_status,\n    SUM(s.quantity) AS total_quantity_sold,\n    SUM(s.revenue)  AS total_revenue\nFROM sales s\nGROUP BY CASE WHEN s.discount = 0\n              THEN 'No Discount'\n              ELSE 'Discount Applied' END;"}
+];
+var kws=['SELECT','FROM','JOIN','ON','GROUP BY','ORDER BY','LIMIT','WHERE','CASE','WHEN','THEN','ELSE','END','AS','SUM','AVG','YEAR','MONTH'];
+var sqlEl=document.getElementById('sql-queries');
+queries.forEach(function(q,i){
+  var code=q.c.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  kws.forEach(function(k){ code=code.replace(new RegExp('\\b'+k+'\\b','g'),'<span class="kw">'+k+'</span>'); });
+  sqlEl.innerHTML+='<div><div class="q-label"><span class="q-badge">Q'+(i+1)+'</span><span style="color:#6272A4;font-size:12px;font-family:monospace">-- '+q.t+'</span></div><div class="q-ins">&#128161; '+q.i+'</div><pre class="q-code">'+code+'</pre></div>';
+});
+
+// ── TABLEAU CHARTS ──
+var cats=[['Dark','5.71'],['White','5.29'],['Truffle','5.06'],['Milk','4.79'],['Praline','4.20']];
+var prods=[['Dark Choc 50%','1.775'],['Truffle Choc 80%','1.643'],['Milk Choc 70%','1.385'],['Praline Choc 50%','1.383']];
+var profits=[['Dark Choc 50%',620],['Truffle Choc 80%',580],['Milk Choc 70%',520],['Praline Choc 50%',480],['Dark Choc 60%',420]];
+function tabBar(lbl,val,max,suffix){
+  var w=Math.round((val/max)*100);
+  return '<div class="tab-bar-row"><span class="tab-bar-lbl">'+lbl+'</span><div class="tab-bar-track"><div class="tab-bar-fill" style="width:'+w+'%"><span class="tab-bar-val">'+suffix+'</span></div></div></div>';
+}
+var tabEl=document.getElementById('tab-charts-area');
+var cHtml='<div class="tab-chart"><div class="tab-chart-ttl">Category Sales by Revenue</div>';
+cats.forEach(function(c){ cHtml+=tabBar(c[0],parseFloat(c[1]),5.71,'$'+c[1]+'M'); });
+cHtml+='<div style="font-size:9px;color:#999;text-align:center;margin-top:6px">Revenue</div></div>';
+cHtml+='<div class="tab-chart"><div class="tab-chart-ttl">Top Products by Revenue</div>';
+prods.forEach(function(p){ cHtml+=tabBar(p[0],parseFloat(p[1]),1.775,'$'+p[1]+'M'); });
+cHtml+='<div style="font-size:9px;color:#999;text-align:center;margin-top:6px">Revenue</div></div>';
+cHtml+='<div class="tab-chart"><div class="tab-chart-ttl">Most Profitable Products</div>';
+profits.forEach(function(p){ cHtml+=tabBar(p[0],p[1],620,p[1]+'K'); });
+cHtml+='<div style="font-size:9px;color:#999;text-align:center;margin-top:6px">Profit</div></div>';
+tabEl.innerHTML=cHtml;
+
+// ── EXCEL DASHBOARD ──
+var kpiTable={
+  'All':{'All':{rev:29246,txn:3265,ticket:8.96,items:3.03},'Cash':{rev:9666.5,txn:1075,ticket:8.99,items:3.05},'Credit Card':{rev:9324.5,txn:1058,ticket:8.81,items:2.98},'Digital Wallet':{rev:10255,txn:1132,ticket:9.06,items:3.06}},
+  'In-store':{'All':{rev:14914.5,txn:1627,ticket:9.17,items:3.04},'Cash':{rev:4927,txn:537,ticket:9.17,items:3.04},'Credit Card':{rev:4756,txn:531,ticket:8.96,items:3.00},'Digital Wallet':{rev:5231,txn:559,ticket:9.36,items:3.08}},
+  'Takeaway':{'All':{rev:14331.5,txn:1638,ticket:8.75,items:3.02},'Cash':{rev:4739,txn:538,ticket:8.81,items:3.06},'Credit Card':{rev:4568,txn:527,ticket:8.67,items:2.96},'Digital Wallet':{rev:5024,txn:573,ticket:8.77,items:3.04}}
+};
+var allProds=[
+  {name:'Salad',share:0.222,qs:0.207},{name:'Sandwich',share:0.164,qs:0.196},
+  {name:'Smoothie',share:0.150,qs:0.193},{name:'Coffee',share:0.130,qs:0.184},
+  {name:'Cake',share:0.109,qs:0.200},{name:'Juice',share:0.106,qs:0.201},
+  {name:'Cookie',share:0.075,qs:0.153},{name:'Tea',share:0.043,qs:0.128}
+];
+var baseMo=[2800,2400,2350,2200,2100,2000,2600,2450,2500,2550,2600,2446];
+var mos=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var exLoc='All', exPay='All', exItems={'All':true};
+
+function exFilter(el){
+  var group=el.getAttribute('data-group');
+  var val=el.getAttribute('data-val');
+  if(group==='loc'){
+    document.querySelectorAll('.sopt[data-group="loc"]').forEach(function(o){o.classList.remove('active');});
+    el.classList.add('active');
+    exLoc=val;
+  } else if(group==='pay'){
+    document.querySelectorAll('.sopt[data-group="pay"]').forEach(function(o){o.classList.remove('active');});
+    el.classList.add('active');
+    exPay=val;
+  } else if(group==='item'){
+    var allBtn=document.querySelector('.sopt[data-group="item"][data-val="All"]');
+    if(val==='All'){
+      exItems={'All':true};
+      document.querySelectorAll('.sopt[data-group="item"]').forEach(function(o){o.classList.remove('active');});
+      allBtn.classList.add('active');
+    } else {
+      if(exItems['All']){
+        exItems={};
+        allBtn.classList.remove('active');
+      }
+      if(exItems[val]){
+        delete exItems[val];
+        el.classList.remove('active');
+        if(Object.keys(exItems).length===0){exItems={'All':true};allBtn.classList.add('active');}
+      } else {
+        exItems[val]=true;
+        el.classList.add('active');
+      }
+    }
+  }
+  updateEx();
+}
+
+function updateEx(){
+  var kpi=kpiTable[exLoc][exPay];
+  var isAll=!!exItems['All'];
+  var selProds=isAll?allProds:allProds.filter(function(p){return !!exItems[p.name];});
+  var totShare=selProds.reduce(function(s,p){return s+p.share;},0);
+  var totQShare=selProds.reduce(function(s,p){return s+p.qs;},0);
+
+  // KPIs
+  var rev=isAll?kpi.rev:Math.round(kpi.rev*totShare);
+  var txn=isAll?kpi.txn:Math.round(kpi.txn*totQShare);
+  var ticket=txn>0?(rev/txn).toFixed(2):kpi.ticket.toFixed(2);
+  document.getElementById('ex-rev').textContent='$'+rev.toLocaleString();
+  document.getElementById('ex-txn').textContent=txn.toLocaleString();
+  document.getElementById('ex-ticket').textContent='$'+ticket;
+  document.getElementById('ex-items').textContent=kpi.items.toFixed(2);
+
+  // Product bars
+  var dispProds=selProds.map(function(p){return {name:p.name,rev:Math.round(kpi.rev*p.share),qty:Math.round(kpi.txn*p.qs)};}).sort(function(a,b){return b.rev-a.rev;});
+  var maxRev=Math.max.apply(null,dispProds.map(function(p){return p.rev;}).concat([1]));
+  var maxQty=Math.max.apply(null,dispProds.map(function(p){return p.qty;}).concat([1]));
+  var rbHtml='',qbHtml='';
+  dispProds.slice(0,5).forEach(function(p){
+    rbHtml+='<div class="brow"><div class="blbls"><span>'+p.name+'</span><span>$'+p.rev.toLocaleString()+'</span></div><div class="btrack"><div class="bfill" style="width:'+Math.round((p.rev/maxRev)*100)+'%"></div></div></div>';
+    qbHtml+='<div class="brow"><div class="blbls"><span>'+p.name+'</span><span>'+p.qty.toLocaleString()+'</span></div><div class="btrack"><div class="bfill" style="width:'+Math.round((p.qty/maxQty)*100)+'%"></div></div></div>';
+  });
+  document.getElementById('ex-rev-bars').innerHTML=rbHtml;
+  document.getElementById('ex-qty-bars').innerHTML=qbHtml;
+
+  // Monthly revenue — directly scaled from current total revenue
+  var mo=baseMo.map(function(v){return Math.round(v*(rev/29246));});
+  var maxMo2=Math.max.apply(null,mo.concat([1]));
+  var moHtml='';
+  mo.forEach(function(v,i){
+    moHtml+='<div class="mo-bar-w"><div class="mo-bar" style="height:'+Math.round((v/maxMo2)*70)+'px"></div><span class="mo-lbl">'+mos[i]+'</span></div>';
+  });
+  document.getElementById('ex-monthly').innerHTML=moHtml;
+
+  // Location chart — shows breakdown based on current PAY filter
+  var inRev=kpiTable['In-store'][exPay].rev*(isAll?1:totShare);
+  var taRev=kpiTable['Takeaway'][exPay].rev*(isAll?1:totShare);
+  var locTotal=inRev+taRev;
+  var locHtml='';
+  if(exLoc==='All'){
+    var locRows=[{n:'In-store',pct:Math.round((inRev/locTotal)*100),c:'#1B3154'},{n:'Takeaway',pct:Math.round((taRev/locTotal)*100),c:'#E8834A'}];
+    locRows.forEach(function(r){
+      locHtml+='<div class="loc-row"><span class="loc-dot" style="background:'+r.c+'"></span><span style="font-size:10px;color:#666;flex:1">'+r.n+'</span><span style="font-size:10px;color:#666">'+r.pct+'%</span></div><div class="btrack sm" style="margin-bottom:8px"><div class="bfill" style="width:'+r.pct+'%;background:'+r.c+'"></div></div>';
+    });
+  } else {
+    locHtml='<div class="loc-row"><span class="loc-dot" style="background:#1B3154"></span><span style="font-size:10px;color:#666;flex:1">'+exLoc+'</span><span style="font-size:10px;color:#666">100%</span></div><div class="btrack sm" style="margin-bottom:8px"><div class="bfill" style="width:100%;background:#1B3154"></div></div>';
+  }
+  document.getElementById('ex-loc').innerHTML=locHtml;
+
+  // Payment chart — shows breakdown based on current LOC filter
+  var cashRev=kpiTable[exLoc]['Cash'].rev*(isAll?1:totShare);
+  var ccRev=kpiTable[exLoc]['Credit Card'].rev*(isAll?1:totShare);
+  var dwRev=kpiTable[exLoc]['Digital Wallet'].rev*(isAll?1:totShare);
+  var payTotal=cashRev+ccRev+dwRev;
+  var payHtml='';
+  if(exPay==='All'){
+    var payRows=[{n:'Cash',pct:Math.round((cashRev/payTotal)*100),c:'#1B3154'},{n:'Credit Card',pct:Math.round((ccRev/payTotal)*100),c:'#E8834A'},{n:'Digital Wallet',pct:Math.round((dwRev/payTotal)*100),c:'#2D6A4F'}];
+    payRows.forEach(function(r){
+      payHtml+='<div class="loc-row"><span class="loc-dot" style="background:'+r.c+'"></span><span style="font-size:10px;color:#666;flex:1">'+r.n+'</span><span style="font-size:10px;color:#666">'+r.pct+'%</span></div><div class="btrack sm" style="margin-bottom:8px"><div class="bfill" style="width:'+r.pct+'%;background:'+r.c+'"></div></div>';
+    });
+  } else {
+    payHtml='<div class="loc-row"><span class="loc-dot" style="background:#1B3154"></span><span style="font-size:10px;color:#666;flex:1">'+exPay+'</span><span style="font-size:10px;color:#666">100%</span></div><div class="btrack sm" style="margin-bottom:8px"><div class="bfill" style="width:100%;background:#1B3154"></div></div>';
+  }
+  document.getElementById('ex-pay').innerHTML=payHtml;
+}
+
+updateEx();
+</script>
+</body>
+</html>
